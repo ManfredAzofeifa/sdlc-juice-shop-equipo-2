@@ -96,6 +96,7 @@ def test_cambio_de_contrasena_exige_contrasena_actual(app_url, sesion):
     assert ingreso_con_nueva.status_code in {401, 403}, ("La contraseña nueva funciona aunque nunca se presentó la contraseña actual.")
 
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(5)
 def test_usuario_no_puede_leer_canasta_de_otra_persona(app_url, sesion):
     """Dado un cliente autenticado y una canasta que pertenece a otra persona

@@ -54,6 +54,7 @@ def iniciar_sesion(app_url: str, correo: str, contrasena: str):
     return respuesta.json()["authentication"]["token"]
 
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(3)
 def test_cambio_de_contrasena_exige_contrasena_actual(app_url, sesion):
     """Dado un cliente autenticado con una contraseña vigente

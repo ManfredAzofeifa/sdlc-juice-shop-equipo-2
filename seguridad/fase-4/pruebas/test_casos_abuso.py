@@ -154,6 +154,7 @@ def test_usuario_no_puede_leer_canasta_de_otra_persona(app_url, sesion):
         assert not ajena.text.strip(), (f"La respuesta denegada no JSON devolvió contenido: {ajena.text}")
 
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(7)
 def test_respuesta_no_expone_hash_de_contrasena(app_url, sesion):
     """Dado un usuario autenticado

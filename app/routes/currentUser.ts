@@ -24,10 +24,13 @@ export function retrieveLoggedInUser () {
 
         let baseUser: any = {}
 
+        // Corrección fase 5 (hallazgo #30): solo se entregan campos públicos, nunca la contraseña.
+        const camposPermitidos = ['id', 'email', 'lastLoginIp', 'profileImage']
+
         if (requestedFields.length > 0) {
           // When fields are specified, return only those fields
           for (const field of requestedFields) {
-            if (user?.data[field as keyof typeof user.data] !== undefined) {
+            if (camposPermitidos.includes(field) && user?.data[field as keyof typeof user.data] !== undefined) {
               baseUser[field] = user?.data[field as keyof typeof user.data]
             }
           }

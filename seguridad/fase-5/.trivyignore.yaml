@@ -1,8 +1,130 @@
 # Línea base del gate de la fase 5.
 # El gate bloquea toda vulnerabilidad alta o crítica que no esté en esta lista.
-# Cada excepción necesita statement: por qué se acepta y qué issue de hallazgo la respalda.
-# El checkpoint f5.lineabase cuenta las excepciones sin statement.
+# Cada excepción tiene statement con su justificación y el issue de hallazgo que la respalda.
 vulnerabilities:
-#  - id: CVE-2024-00000
-#    statement: "Solo se usa en pruebas y no se ejecuta en producción. Hallazgo #23."
-#    expired_at: 2026-12-31
+  # jsonwebtoken 0.1.0 y 0.4.0 · hallazgo #37
+  - id: CVE-2015-9235
+    statement: "Juice Shop usa a propósito jsonwebtoken 0.4.0 para sus retos de JWT y pasar a 9.x cambia la API de firma y verificación. La corrección quedó registrada en #24; mientras tanto se acepta el riesgo temporalmente porque la app es un entorno de entrenamiento que no se despliega en producción. Hallazgo #37."
+    expired_at: 2027-02-27
+  - id: CVE-2022-23539
+    statement: "Juice Shop usa a propósito jsonwebtoken 0.4.0 para sus retos de JWT y pasar a 9.x cambia la API de firma y verificación. La corrección quedó registrada en #24; mientras tanto se acepta el riesgo temporalmente porque la app es un entorno de entrenamiento que no se despliega en producción. Hallazgo #37."
+    expired_at: 2027-02-27
+  - id: NSWG-ECO-17
+    statement: "Juice Shop usa a propósito jsonwebtoken 0.4.0 para sus retos de JWT y pasar a 9.x cambia la API de firma y verificación. La corrección quedó registrada en #24; mientras tanto se acepta el riesgo temporalmente porque la app es un entorno de entrenamiento que no se despliega en producción. Hallazgo #37."
+    expired_at: 2027-02-27
+  # jws 0.2.6 · hallazgo #38
+  - id: CVE-2016-1000223
+    statement: "Es dependencia transitiva de jsonwebtoken 0.4.0 y se resuelve cuando se corrija #24; no se puede actualizar sola sin romper jsonwebtoken. Se acepta temporalmente en este entorno de entrenamiento. Hallazgo #38."
+    expired_at: 2027-02-27
+  - id: CVE-2025-65945
+    statement: "Es dependencia transitiva de jsonwebtoken 0.4.0 y se resuelve cuando se corrija #24; no se puede actualizar sola sin romper jsonwebtoken. Se acepta temporalmente en este entorno de entrenamiento. Hallazgo #38."
+    expired_at: 2027-02-27
+  # base64url 0.0.6 · hallazgo #39
+  - id: NSWG-ECO-428
+    statement: "Llega por jws 0.2.6 dentro de jsonwebtoken 0.4.0 y desaparece al corregir #24. Se acepta temporalmente en este entorno de entrenamiento. Hallazgo #39."
+    expired_at: 2027-02-27
+  # express-jwt 0.1.3 · hallazgo #40
+  - id: CVE-2020-15084
+    statement: "Dependencia directa que Juice Shop fija en 0.1.3 para sus retos; la corrección quedó registrada en #25. Se acepta temporalmente porque actualizar a 6.x cambia el middleware de autenticación de toda la API. Hallazgo #40."
+    expired_at: 2027-02-27
+  # crypto-js 3.3.0 · hallazgo #41
+  - id: CVE-2023-46233
+    statement: "Es dependencia transitiva y el código propio de la app no la usa para guardar contraseñas (eso es el MD5 de #7 y #11). Se acepta temporalmente en este entorno de entrenamiento hasta actualizar la dependencia que la trae. Hallazgo #41."
+    expired_at: 2027-02-27
+  - id: CVE-2026-71851
+    statement: "Es dependencia transitiva y el código propio de la app no la usa para guardar contraseñas (eso es el MD5 de #7 y #11). Se acepta temporalmente en este entorno de entrenamiento hasta actualizar la dependencia que la trae. Hallazgo #41."
+    expired_at: 2027-02-27
+  # marsdb 0.6.11 · hallazgo #42
+  - id: GHSA-5mrr-rgp6-x4gr
+    statement: "No existe versión con parche y marsdb es el motor de las reseñas de Juice Shop, que incluye retos de inyección NoSQL a propósito. Reemplazarla implica rehacer el almacenamiento de reseñas; se acepta el riesgo en este entorno de entrenamiento. Hallazgo #42."
+    expired_at: 2027-02-27
+  # sanitize-html 1.4.2 · hallazgo #43
+  - id: CVE-2022-25887
+    statement: "Juice Shop fija sanitize-html 1.4.2 a propósito para sus retos de XSS. El impacto es denegación de servicio en un entorno de entrenamiento; se acepta temporalmente. Hallazgo #43."
+    expired_at: 2027-02-27
+  # lodash 2.4.2 · hallazgo #44
+  - id: CVE-2018-16487
+    statement: "Dependencia transitiva; el código propio de la app no llama las funciones afectadas (defaultsDeep, merge, template) con datos del usuario. Se acepta temporalmente con el monitoreo de #14 como control compensatorio. Hallazgo #44."
+    expired_at: 2027-02-27
+  - id: CVE-2019-10744
+    statement: "Dependencia transitiva; el código propio de la app no llama las funciones afectadas (defaultsDeep, merge, template) con datos del usuario. Se acepta temporalmente con el monitoreo de #14 como control compensatorio. Hallazgo #44."
+    expired_at: 2027-02-27
+  - id: CVE-2021-23337
+    statement: "Dependencia transitiva; el código propio de la app no llama las funciones afectadas (defaultsDeep, merge, template) con datos del usuario. Se acepta temporalmente con el monitoreo de #14 como control compensatorio. Hallazgo #44."
+    expired_at: 2027-02-27
+  # moment 2.0.0 · hallazgo #45
+  - id: CVE-2017-18214
+    statement: "Dependencia transitiva que el código propio de la app no usa con locales controlados por el usuario. Se acepta temporalmente con el monitoreo de #14 como control compensatorio. Hallazgo #45."
+    expired_at: 2027-02-27
+  - id: CVE-2022-24785
+    statement: "Dependencia transitiva que el código propio de la app no usa con locales controlados por el usuario. Se acepta temporalmente con el monitoreo de #14 como control compensatorio. Hallazgo #45."
+    expired_at: 2027-02-27
+  # minimatch 3.0.5 · hallazgo #46
+  - id: CVE-2026-26996
+    statement: "Dependencia transitiva; la app no recibe patrones glob de usuarios. El impacto es denegación de servicio y se acepta temporalmente con el monitoreo de #14. Hallazgo #46."
+    expired_at: 2027-02-27
+  - id: CVE-2026-27903
+    statement: "Dependencia transitiva; la app no recibe patrones glob de usuarios. El impacto es denegación de servicio y se acepta temporalmente con el monitoreo de #14. Hallazgo #46."
+    expired_at: 2027-02-27
+  - id: CVE-2026-27904
+    statement: "Dependencia transitiva; la app no recibe patrones glob de usuarios. El impacto es denegación de servicio y se acepta temporalmente con el monitoreo de #14. Hallazgo #46."
+    expired_at: 2027-02-27
+  # http-cache-semantics 3.8.1 · hallazgo #47
+  - id: CVE-2022-25881
+    statement: "Llega por el paquete download, que solo se usa al arrancar para bajar recursos definidos en la configuración, no con datos del usuario. Se acepta temporalmente con el monitoreo de #14. Hallazgo #47."
+    expired_at: 2027-02-27
+  # decode-uri-component 0.2.2 · hallazgo #48
+  - id: CVE-2026-118664
+    statement: "Dependencia transitiva con impacto de denegación de servicio en un entorno de entrenamiento. Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #48."
+    expired_at: 2027-02-27
+  # tar 6.2.1 · hallazgo #49
+  - id: CVE-2026-23745
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-23950
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-24842
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-26960
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-29786
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-31802
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-59873
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-59874
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  - id: CVE-2026-73566
+    statement: "Dependencia transitiva; la app no extrae archivos tar que suban los usuarios (la carga de archivos usa unzipper). Se acepta temporalmente con el monitoreo de #14 hasta actualizar la dependencia que la trae. Hallazgo #49."
+    expired_at: 2027-02-27
+  # decompress 4.2.1 · hallazgo #50
+  - id: CVE-2026-101894
+    statement: "No existe versión con parche. Llega por el paquete download, que solo se usa al arrancar con recursos de la configuración y no descomprime archivos de usuarios. Se acepta el riesgo con el monitoreo de #14. Hallazgo #50."
+    expired_at: 2027-02-27
+  - id: CVE-2026-53486
+    statement: "No existe versión con parche. Llega por el paquete download, que solo se usa al arrancar con recursos de la configuración y no descomprime archivos de usuarios. Se acepta el riesgo con el monitoreo de #14. Hallazgo #50."
+    expired_at: 2027-02-27
+  # libssl3t64 3.5.9-1~deb13u1 (OpenSSL de la imagen base) · hallazgo #51
+  - id: CVE-2026-107494
+    statement: "Debian 13 todavía no publica parche. La app sirve HTTP sobre TCP y no usa QUIC. Se acepta hasta que la imagen base distroless incluya la versión corregida. Hallazgo #51."
+    expired_at: 2027-02-27
+  - id: CVE-2026-124709
+    statement: "Debian 13 todavía no publica parche. La app sirve HTTP sobre TCP y no usa QUIC. Se acepta hasta que la imagen base distroless incluya la versión corregida. Hallazgo #51."
+    expired_at: 2027-02-27
+secrets:
+  # llave privada RSA en el código · hallazgo #52
+  - id: private-key
+    paths:
+      - "/juice-shop/build/lib/insecurity.js"
+      - "/juice-shop/lib/insecurity.ts"
+      - "/juice-shop/infrastructure/terraform/networking.tf"
+    statement: "Juice Shop incluye esta llave a propósito para los retos de JWT y de infraestructura como código; no protege ningún sistema real y la app no se despliega en producción. Se acepta en este entorno de entrenamiento. Hallazgo #52."
+    expired_at: 2027-02-27
